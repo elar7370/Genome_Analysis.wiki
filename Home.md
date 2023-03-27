@@ -8,7 +8,7 @@ The following project is based on the study performed and described in the paper
 
 Enterococcus faecium is a bacterium commonly found in the human digestive system, but it can cause bloodstream infections in hospitalized patients. Certain strains of the bacterium have become resistant to the most commonly used antibiotics, making these infections difficult to treat. Surviving and thriving in the human bloodstream, which lacks optimal nutrients, is challenging, and this study aims to identify the mechanisms that allow E. faecium to do so. Initially, the study investigates whether and how gene expression differs in human serum and nutrient-rich growth media. This is done by examining the transcriptomes (RNA-seq) of E. faecium grown in both environments. Subsequently, genes that promote the bacterium's growth in human serum are identified by comparing transposon sequencing data (Tn-seq) of transposon mutant libraries from both serum and plain growth medium.
 
-#### 1. What is the aim of the project? What question are they trying to answer?
+**1. What is the aim of the project? What question are they trying to answer?**
 
 This study aims to explore potential drug or treatment targets that can decrease the fitness of E. faecium. This is done by investigating how E. faecium is able to thrive in low-nutrient environments such as human serum and which genes are important for its growth.
 
