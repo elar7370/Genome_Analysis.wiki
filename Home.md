@@ -24,37 +24,37 @@ Therefore, the questions that this research aims to answer are:
 The different analyses that will be performed to answer the above questions are described below roughly in the order they will be executed:
 
 **Read Quality Control:**
-Before starting the project, it is important to verify the adequacy of the sequencing data quality to proceed with the analysis and anticipate potential issues in later stages. With Illumina data, this will be performed before and after preprocessing, with **FastQC** which is a user-friendly software for quality control and will provide an overview of the data. PacBio reads will later be assembled with Canu which also includes a quality control step.
+Before starting the project, it is important to verify the adequacy of the sequencing data quality to proceed with the analysis and anticipate potential issues in later stages. With Illumina data, this will be performed before and after preprocessing, with **FastQC** which is a user-friendly software for quality control and will provide an overview of the data. PacBio reads will later be assembled with Canu which also includes a quality control step. (finished on 13/04/2023)
 
 **Preprocessing:**
-The data we'll use has already been partially prepared but may need further adjustments. To do this, we'll use **Trimmomatic** for Illumina sequences which can eliminate unnecessary data and trim adapter sequences. When assembling PacBio sequences, Canu will also handle trimming.
+The data we'll use has already been partially prepared but may need further adjustments. To do this, we'll use **Trimmomatic** for Illumina sequences which can eliminate unnecessary data and trim adapter sequences. When assembling PacBio sequences, Canu will also handle trimming. (finished on 13/04/2023)
 
 **Genome Assembly:**
-To begin with, **Canu** will be used to assemble the PacBio sequencing data as it is designed for long read assembly. However, the paper reports that there was a gap in the resulting genome assembly which couldn't be resolved. Therefore, the second step will involve assembling the Illumina and MinION reads using **Spades**, which is able to handle multiple types of reads simultaneously. Genome assembly is a time-consuming process, taking several hours, so it is important to plan and execute both steps carefully in this project. 
+To begin with, **Canu** will be used to assemble the PacBio sequencing data as it is designed for long read assembly. However, the paper reports that there was a gap in the resulting genome assembly which couldn't be resolved. Therefore, the second step will involve assembling the Illumina and MinION reads using **Spades**, which is able to handle multiple types of reads simultaneously. Genome assembly is a time-consuming process, taking several hours, so it is important to plan and execute both steps carefully in this project. (finished on 14/04/2023)
 
 **Assembly Evaluation:**
-After the genome assembly, it is important to assess its quality. This will be done using a software called **Quast**, which evaluates the overall quality of the assembly. Additionally, the two assemblies will be compared using a tool called **MUMmerplot**, which creates a visualization of the alignment of the whole genome.
+After the genome assembly, it is important to assess its quality. This will be done using a software called **Quast**, which evaluates the overall quality of the assembly. Additionally, the two assemblies will be compared using a tool called **MUMmerplot**, which creates a visualization of the alignment of the whole genome. (finished by 18/04/2023)
 
 **Annotation:**
-**Prokka** will be used for annotation. It is a software tool for the fast structural and functional annotation of prokaryotic genomes.
+**Prokka** will be used for annotation. It is a software tool for the fast structural and functional annotation of prokaryotic genomes. (finished by 19/04/2023)
 
 **Synteny Comparison:**
-**ACT** will be used for visualiuation and synteny comparison with a closely related genome. In order to perform synteny comparison of our assembled genome against a against close relative, the closest relative will be selected based on the phylogeny done by the Zhang et. al and the fna(fasta) file was collected from NCBI. The resulting file can then been visualized in Artemis/ACT.
+**ACT** will be used for visualiuation and synteny comparison with a closely related genome. In order to perform synteny comparison of our assembled genome against a against close relative, the closest relative will be selected based on the phylogeny done by the Zhang et. al and the fna(fasta) file was collected from NCBI. The resulting file can then been visualized in Artemis/ACT. (finished by 20/04/2023)
 
 **Alignment:**
-**BWA** will be used to align paired-end RNA-seq as well as single-end Tn-seq reads to the assembled genome (align Illumina reads to PacBio assembly).
+**BWA** will be used to align paired-end RNA-seq as well as single-end Tn-seq reads to the assembled genome (align Illumina reads to PacBio assembly). (finished by 21/04/2023)
 
 **Assembly Correction:**
-The assembly will be then corrected using **Pilon**.
+The assembly will be then corrected using **Pilon**. (finished by 21/04/2023)
 
 **Variant calling and Assembly quality:**
-To calculate general assembly and alignement statistics, **BCFtools** was used for variant calling, coverage analysis and other quality measurements. In addition, the same software can identify variable sites in the genome like SNPs and small insertions and deletions.
+To calculate general assembly and alignement statistics, **BCFtools** was used for variant calling, coverage analysis and other quality measurements. In addition, the same software can identify variable sites in the genome like SNPs and small insertions and deletions. (finished by 25/04/2023)
 
 **Differential Expression Analysis:**
-Counting the mapped RNA reads for differential expression analysis will be done with **Htseq**, a Python package developed for exactly this purpose. This is a step that can take up to seven hours for the paired-end reads which will have to be considered. **DESeq2** will be used for statistical analysis of the output.
+Counting the mapped RNA reads for differential expression analysis will be done with **Htseq**, a Python package developed for exactly this purpose. This is a step that can take up to seven hours for the paired-end reads which will have to be considered. **DESeq2** will be used for statistical analysis of the output. (finished by 27/04/2023)
 
 **Unmapped reads:**
-From the alignment between Illumina and PacBio reads, the ones that were not mapped will be extracted using **Samtools**. They will later be assembled using **Spades** again. This step is to identify any existing plasmids. 
+From the alignment between Illumina and PacBio reads, the ones that were not mapped will be extracted using **Samtools**. They will later be assembled using **Spades** again. This step is to identify any existing plasmids. (finished by 28/04/2023)
 
 **3. What is the time frame for your project? Can you define some time checkpoints for when you should have finished certain analyses? When do you need to have finished running all the softwares so you can start to analyze the data?**
 
