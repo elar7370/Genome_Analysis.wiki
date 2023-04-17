@@ -35,17 +35,17 @@ To begin with, **Canu** will be used to assemble the PacBio sequencing data as i
 **Assembly Evaluation:**
 After the genome assembly, it is important to assess its quality. This will be done using a software called **Quast**, which evaluates the overall quality of the assembly. Additionally, the two assemblies will be compared using a tool called **MUMmerplot**, which creates a visualization of the alignment of the whole genome. (finished by 18/04/2023)
 
-**Annotation:**
-**Prokka** will be used for annotation. It is a software tool for the fast structural and functional annotation of prokaryotic genomes. (finished by 19/04/2023)
-
-**Synteny Comparison:**
-**ACT** will be used for visualiuation and synteny comparison with a closely related genome. In order to perform synteny comparison of our assembled genome against a against close relative, the closest relative will be selected based on the phylogeny done by the Zhang et. al and the fna(fasta) file was collected from NCBI. The resulting file can then been visualized in Artemis/ACT. (finished by 20/04/2023)
-
 **Alignment:**
-**BWA** will be used to align paired-end RNA-seq as well as single-end Tn-seq reads to the assembled genome (align Illumina reads to PacBio assembly). (finished by 21/04/2023)
+**BWA** will be used to align paired-end RNA-seq as well as single-end Tn-seq reads to the assembled genome (align Illumina reads to PacBio assembly). (finished by 19/04/2023)
 
 **Assembly Correction:**
-The assembly will be then corrected using **Pilon**. (finished by 21/04/2023)
+The assembly will be then corrected using **Pilon**. (finished by 19/04/2023)
+
+**Annotation:**
+**Prokka** will be used for annotation. It is a software tool for the fast structural and functional annotation of prokaryotic genomes. (finished by 20/04/2023)
+
+**Synteny Comparison:**
+**ACT** will be used for visualiuation and synteny comparison with a closely related genome. In order to perform synteny comparison of our assembled genome against a against close relative, the closest relative will be selected based on the phylogeny done by the Zhang et. al and the fna(fasta) file was collected from NCBI. The resulting file can then been visualized in Artemis/ACT. (finished by 21/04/2023)
 
 **Variant calling and Assembly quality:**
 To calculate general assembly and alignement statistics, **BCFtools** was used for variant calling, coverage analysis and other quality measurements. In addition, the same software can identify variable sites in the genome like SNPs and small insertions and deletions. (finished by 25/04/2023)
