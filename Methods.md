@@ -177,8 +177,29 @@ The comparability of results between two structural annotation software programs
 
 ## 8. Synteny Comparison
 
+In order to compare synteny, BLASTn was used. The samples compared were the reference genome (found in NCBI) and the Pilon output fasta file (corrected assembly after polishing step with short reads). The resulting alignment was then visualised in ACT/Artemis software.
+Synteny between two genomes exists when there are regions of genome sequence or a certain number of genes that are co-arranged together with the other genome. Synteny is usually interrupted because of rearrangments in the genome, like insertions, translocations or inversions. Analysing synteny is useful to depict mutations and construct phylogenies.
 
+* How relevant is the output format that you choose?
 
+When using BLASTn, it is quite important to specify the output format since this will determine the results one gets. In our case, the output also needs to be readable by ACT for the visualisation, so we choose -outfmt 6.
+
+* How do the resulting hits vary when you change the minimum e-value?
+
+Changing the minimum e-value is a way of filtering the quality of the hits that will be returned as results.
+
+* How is the alignment score calculated?
+
+The BLASTn alignment score is calculated by assigning score for each aligned pair and then summing up the scores for the whole alignment. For identical letters the score is +2 and for non-identical it is -3. Gap openings are penalized stronger than gap extensions.
+
+* How important is the number of threads when you blast against a database, or
+against a particular sequence?
+
+Choosing a higher number of threads when blasting against a database is important since it can take a lot more time, while blasting against only one sequence is rather quick.
+
+## 9. RNA Mapping
+
+Read mapping of the Illumina RNA paired end reads over the Canu Assembly of long reads was performed with BWA and SAMtools same way as it was performed for DNA reads (reads were mapped to the assembly with BWA, sorted and indexed with SAMtools). 
 
  
 
