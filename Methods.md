@@ -114,4 +114,86 @@ There are no other letters in the assembly. If there were any, it would possibly
 
 ## 4. Assembly Evaluation
 
+Assembly evaluation was carried out with Quast and resulted in the following statistics: the number of contigs is 13 and the longest contig has a length of 2.775.788 bp. The total length of the assembly is 3.171.207 bp and N50, NG50, N75 and NG75 have all lengths of 2.775.788 bp. The number of N's per 100 kbp is 0 and GC content is 37.75%. The above show us that the assembly is really good, because the biggest part of the reference is covered by one single contig (almost 90%). Shorter reads could also be disregarded here.
 
+Assembly was also evaluated using MUMmerplot (mummer algorithm) showing four long stretches (two of forward and two of reverse matches) both the Canu assembly and the reference assembly which is a good sign of quality. However, there are signs of small insertions and disagreements suggesting translocations. All in all, this comparison does look good though since the biggest and most important contigs match well.
+
+* What do measures like N50, N90, etc. mean? How can they help you evaluate the
+quality of your assembly? Which measure is the best to summarize the quality of
+the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+
+N50 and N90 are metrics used to evaluate the quality of an assembly. N50 represents the length of the shortest contig (or scaffold) that covers 50% of the total assembly length, while N90 represents the length of the shortest contig that covers 90% of the assembly length. 
+Summary statistics such as N50 and N90 are helpful in assessing the quality of the assembly and making comparisons with other related assemblies or references. These measures can also be used to determine whether the assembly outcome meets the expectations.
+Some measures are more informative than others, such as NG50 being preferred over N50 as it considers the genome size. However, it is recommended to evaluate all measures for a comprehensive assessment of the assembly. In this particular case, the longest contig may be the most informative and suitable for summarizing the assembly.
+
+*  How does your assembly compare with the reference assembly? What can have
+caused the differences?
+
+The reference assembly has a total length of 2.919.198 bp, the number of N's per 100 kbp is 0 here as well and the GC content is 37.88%. 
+While there are differences between the two assemblies, they are not significant enough to be alarming. They could have resulted from a variety of factors such as different raw data, assembly parameters, or polishing methods. 
+
+* Why do you think your assembly is better/worse than the public one?
+
+Canu was unable to assemble some sequences, without this being a big issue. Overall, the assembly produced during this project falls short of the quality of the reference assembly, but not with huge differences.
+
+## 5. Alignment
+
+Read mapping of the Illumina paired end reads over the Canu Assembly of long reads was performed with BWA and SAMtools. First, the assembly was indexed, then the reads were mapped to it with BWA and sorted with SAMtools. The results of the mapping step were used to polish and annotate the assembly (see 6 Assembly Correction, 7 Annotation).
+
+## 6. Assembly Correction
+
+The assembly correction was performed using Pilon, over the alignment of Illumina reads to Canu Assembly. During the genome assembly process, errors such as base substitutions, insertions, and deletions can occur due to various factors such as sequencing errors, repetitive sequences, and misassemblies. Pilon addresses these errors by using information from high-quality sequencing reads (short Illumina reads) to correct errors in the assembly.
+
+## 7. Annotation
+
+Annotation was performed on the assembly of PacBio reads with the Canu assembler after the correction/polishing step with the Illumina reads. In other words, the Pilon output (more complete one of all) was used for the annotation. Prokka, a tool for both structural and functional annotation of prokaryotic genomes, was used to perform this step.
+
+* What types of features are detected by the software? Which ones are more reliable a priori?
+
+Prokka utilizes a prediction algorithm to identify various types of genetic sequences, such as protein-coding, tRNA, rRNA, signal leader peptides and non-coding RNA. The reliability of rRNA prediction is high due to their high conservation and easy detection, as well as the prediction of tRNA genes is made with confidence because of the structural information available for them.
+
+* How many features of each kind are detected in your contigs? Do you detect the
+same number of features as the authors? How do they differ?
+
+The algorithm resulted in the annotation of 3092 protein-coding genes, 20 rRNAs, 85 tRNAs and 1 tmRNA. The published paper suggests 3095 coding sequences. The two numbers differ but are fairly similar to each other, exactly as expected.
+
+* Why is it more difficult to do the functional annotation in eukaryotic genomes?
+
+Functional annotation of eukaryotic genomes is more challenging due to their larger and more complex nature, including the presence of repetitive sequences, alternative splicing, and gene fusion events. Additionally, eukaryotic genomes may have a higher proportion of non-coding regions, which makes identifying protein-coding genes more difficult. The lack of comprehensive functional databases and the presence of gene families with multiple paralogs further complicates the annotation process.
+
+* How many genes are annotated as ‘hypothetical protein’? Why is that so? How
+would you tackle that problem?
+
+There are 1338 genes marked as hypothetical proteins. Hypothetical proteins can be classified into two categories, "hypothetical" and "conserved hypothetical," based on whether or not there are known homologs for them. Finding the function of such proteins can be challenging, but various methods such as comparative genomics, protein-protein interaction studies, clustering, and genome context analysis can be used to investigate their function. These methods involve analyzing fusion events, gene conservation, and co-occurrence across different species.
+
+* How can you evaluate the quality of the obtained functional annotation?
+
+To assess the accuracy of an annotation, there are various methods that can be employed. One approach is to ensure that the annotations are consistent with what is known about the species, that no important genes are missing, and that there are no strange genes included that are irrelevant. Additionally, it is recommended to compare the annotation to a curated annotation from a related reference genome and verify if there are any significant discrepancies.
+
+* How comparable are the results obtained from two different structural annotation
+softwares?
+
+The comparability of results between two structural annotation software programs can vary depending on various factors, such as the complexity of the genome and the methods used by each software. Therefore, it is important to carefully evaluate the output of each software and compare it to known information from curated annotations or experimental data. In theory, they should be comparable.
+
+## 8. Synteny Comparison
+
+
+
+
+ 
+
+* What percentage of your reads map back to your contigs? Why do you think that
+is?
+
+*  What potential issues can cause mRNA reads not to map properly to genes in the
+chromosome? Do you expect this to differ between prokaryotic and eukaryotic
+projects?
+
+* What percentage of reads map to genes?
+
+* How many reads do not map to genes? What does that mean? How does that
+relate to the type of sequencing data you are mapping?
+
+* What do you interpret from your read coverage differences across the genome?
+
+* Do you see big differences between replicates?
