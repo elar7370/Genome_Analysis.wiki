@@ -212,7 +212,7 @@ Read mapping of the Illumina RNA paired end reads over the Canu Assembly of long
 * What percentage of your reads map back to your contigs? Why do you think that
 is?
 
-Most of the reads from HB serum, around 98.80% map back to the the contigs, while reads from Serum map back at a percentage of 98.55%. Reasons why not all the reads map back could be that the assembly is incomplete or sligthly flawed.
+Most of the reads from BH serum, around 98.80% map back to the the contigs, while reads from Serum map back at a percentage of 98.55%. Reasons why not all the reads map back could be that the assembly is incomplete or sligthly flawed.
 
 *  What potential issues can cause mRNA reads not to map properly to genes in the
 chromosome? Do you expect this to differ between prokaryotic and eukaryotic
@@ -222,7 +222,7 @@ Issues that can cause mRNA reads to not map properly to genes include an incorre
 
 * What percentage of reads map to genes?
 
-Around 50% of both Serum and HB Serum reads map to genes. 
+Around 50% of both Serum and BH Serum reads map to genes. 
 
 * How many reads do not map to genes? What does that mean? How does that
 relate to the type of sequencing data you are mapping?
@@ -234,3 +234,16 @@ The above percentage was calculated after performing the HTseq algorithm, in whi
 * Do you see big differences between replicates?
 
 There are currently no major differences in the mapping of the three biological replicates.
+
+## 10. Reads Counting
+
+Mapped RNA reads were counted with the Python package HTSeq that uses the BAM file generated in the previous step as well as the gff file produced during annotation. 
+
+* What is the distribution of the counts per gene? Are most genes expressed? How
+many counts would indicate that a gene is expressed?
+
+The histogram that represents the number of reads per gene reveals that the majority of genes have no read counts, indicating that they are not expressed (looking like a Poison distribution). According to the definition of gene expression, a gene is considered expressed only if the read count is greater than zero, which means there is at least one transcript present.
+
+## 11. Expression Analysis
+
+Differential expression analysis of the RNA sequence data retrieved from cultures grown in BH and serum was performed with the R package DESeq2.
