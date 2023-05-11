@@ -62,9 +62,17 @@ FASTQ files contain sequencing data quality scores, which indicate the probabili
 
 Paired reads in FASTQ files are identified using sequence identifiers that are present in the first line of each read. In paired-end sequencing, two reads are generated from each DNA fragment and identified as pairs based on their sequence identifiers, which are nearly identical except for one digit that distinguishes the first from the second read. This information is used to accurately match and analyze paired reads for improved sequence assembly or analysis.
 
+* How is the quality of your data? What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
+
+Both genomic Illumina read files passed the quality checks with very good results and did not exhibit any low quality issues. As per the FastQC results, there is no need to preprocess the data, although trimming will still be performed for learning purposes, and the untrimmed reads will be utilized in future analyses. There are no expected issues related to the quality of the reads.
+
 ## 2. Preprocessing
 
-Reads preprocessing of the genomic Illumina reads was performed with Trimmomatic. Since the reads have been preprocessed already, there was not much left to correct, but the step was still performed for learning purposes. The quality of the results of the preprocessing were later evaluated using FASTQC once again, but this time the quality had dropped. Therefore, we decided to continue the analysis using the non-processed data.
+Reads preprocessing of the genomic Illumina reads was performed with Trimmomatic. Since the reads have been preprocessed already, there was not much left to correct, but the step was still performed for learning purposes. 
+
+* How is the quality of your data after trimming?
+
+The quality of the results of the preprocessing were later evaluated using FASTQC once again, but this time the quality had dropped. Therefore, we decided to continue the analysis using the non-processed data.
 
 * What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
