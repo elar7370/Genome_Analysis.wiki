@@ -49,7 +49,15 @@
 
 ## 11. Differential Expression Analysis
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/81528ff1-35ab-4bf7-aad7-a542cbe43bbd)
+![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/51f9a5d4-b2a2-43d0-b7df-86fd4280f02d)
 
+![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/606771ad-8495-4774-8570-742908661061)
+
+![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/5d989973-52f4-4403-b889-16a3b16426e8)
+
+
+![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/789362e2-04db-4eac-a5dd-69ea13e1123c)
+
+![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/c977a1c3-f7b2-477d-8ee7-d87a00d6e06f)
 
 
