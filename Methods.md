@@ -38,7 +38,7 @@ Genome Assembly quality check | Quast | 5 minutes | 2
 Read-assembly alignment | BWA | 1 hour | 2
 Assembly Correction | Pilon | 1 hour | 2
 Annotation of corrected assembly | Prokka | 5 min | 2
-Orthlogy between assembly and close relative | BLAST | Variable | 2
+Orthlogy between assembly and reference | BLAST | Variable | 2
 Synteny | ACT/Artemis | Variable | NA
 Differential read counts | HTseq | 4 hours | 2
 Differential Expression Analysis | DESeq | Variable | NA
@@ -199,22 +199,30 @@ Choosing a higher number of threads when blasting against a database is importan
 
 ## 9. RNA Mapping
 
-Read mapping of the Illumina RNA paired end reads over the Canu Assembly of long reads was performed with BWA and SAMtools same way as it was performed for DNA reads (reads were mapped to the assembly with BWA, sorted and indexed with SAMtools). 
-
- 
+Read mapping of the Illumina RNA paired end reads over the Canu Assembly of long reads was performed with BWA and SAMtools same way as it was performed for DNA reads (reads were mapped to the assembly with BWA, sorted and indexed with SAMtools). The results of the mapping step were used to count the reads (see 10 Reads Counting) and perform differential expression analysis (see 11 Differential Expression). 
 
 * What percentage of your reads map back to your contigs? Why do you think that
 is?
+
+Most of the reads from HB serum, around 98.80% map back to the the contigs, while reads from Serum map back at a percentage of 98.55%. Reasons why not all the reads map back could be that the assembly is incomplete or sligthly flawed.
 
 *  What potential issues can cause mRNA reads not to map properly to genes in the
 chromosome? Do you expect this to differ between prokaryotic and eukaryotic
 projects?
 
+Issues that can cause mRNA reads to not map properly to genes include an incorrect reference genome, poor sequence quality, alternative splicing, post-transcriptional modifications, and non-coding RNA. These issues can affect both prokaryotic and eukaryotic projects, but eukaryotic projects may be more complex due to additional factors such as introns and non-coding RNA.
+
 * What percentage of reads map to genes?
+
+Around 50% of both Serum and HB Serum reads map to genes. 
 
 * How many reads do not map to genes? What does that mean? How does that
 relate to the type of sequencing data you are mapping?
 
+The above percentage was calculated after performing the HTseq algorithm, in which there was a flag used only for protein coding sequences. Therefore, many of the reads that didn't map to genes could be rRNA, tRNA or mtRNA for example. 
+
 * What do you interpret from your read coverage differences across the genome?
 
 * Do you see big differences between replicates?
+
+There are currently no major differences in the mapping of the three biological replicates.
