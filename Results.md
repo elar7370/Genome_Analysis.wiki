@@ -80,3 +80,7 @@ Name | Protein | GO Biological Process | GO Molecular Function | GO Cellular Com
 `JIANFGGN_00068` | 3-oxoacyl-[acyl-carrier-protein] synthase 3 | GO:0006633 | GO:0016746, GO:0004315 | - |
 `JIANFGGN_00069` | Hypothetical protein | GO:0006355 | GO:0003700 | - |
 `JIANFGGN_00078`| Hypothetical protein | - | - | - |
+
+## 12. Plasmid identification
+
+![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/3d6c0c5f-c969-4d00-ac6c-577807be9290)
