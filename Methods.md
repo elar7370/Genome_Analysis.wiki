@@ -247,3 +247,32 @@ The histogram that represents the number of reads per gene reveals that the majo
 ## 11. Expression Analysis
 
 Differential expression analysis of the RNA sequence data retrieved from cultures grown in BH and serum was performed with the R package DESeq2.
+
+* If your expression results differ from those in the published article, why could it be?
+
+In the paper, they found that the most significantly diffentially expressed genes are 991, including ones responsible for the translation of the Phosphoribosylformylglycinamidine synthase 2, and Acyl carrier protein etc. The expression results that we obtained differ in the sense of the number of differentially expressed genes (1191 in total), even though the parameters-thresholds were defined in the same way (2LogFoldChange <=-1 or >=1 and padj < 0.001). This can be a result in differences in the Reads Counting process or even the assembly itself. While the number might differ, the genes themselves seem to be similar, as Acyl carrier protein for example, was also obtained as a highly differentially expressed gene along with many others related to Acetyl-CoA and Fab proteins.
+
+* How do the different samples and replicates cluster together?
+
+The PCA performed on the rlog-transformed data shows that the samples cluster together according to the different growth conditions that were applied and almost all of the variance is actually explained by these different conditions (BH and Human Serum).
+
+* What effect and implications has the p-value selection in the expression results?
+
+The selection of the p-value threshold in expression analysis has significant effects and implications. The chosen threshold determines the trade-off between false positives and false negatives. A stringent threshold reduces the risk of false positives but may result in missing true differentially expressed genes (false negatives). A lenient threshold increases the likelihood of false positives but may capture more true positives. Therefore, the p-value selection directly affects the reliability, sensitivity, and interpretability of the results, influencing the identification of biologically meaningful gene expression changes.
+
+* What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
+
+The p-value evaluates the significance of a single test result, indicating how likely it is to have occurred by chance. It helps determine if there is evidence against the null hypothesis. On the other hand, the q-value estimates the proportion of false discoveries among rejected hypotheses when conducting multiple tests simultaneously. It provides a way to control the expected false discovery rate. While the p-value focuses on individual tests, the q-value addresses the challenges of multiple testing by accounting for the increased likelihood of false positives.
+
+* Do you need a normalization step? What would you normalize against? Does DESeq do it?
+
+Normalization is crucial for differential expression analysis to remove technical biases. DESeq incorporates normalization by calculating scaling factors based on gene-wise ratios. This ensures valid comparisons by addressing sequencing depth and library size variations. By applying normalization, DESeq enhances the accuracy of downstream analysis, enabling reliable and meaningful results.
+
+* What would you do to increase the statistical power of your expression analysis?
+
+To increase the statistical power of the analysis, several ways can be followed. For example, setting appropriate significance thresholds to minimize false positives and increase the confidence in the identified differentially expressed genes. Another way is by independent filtering which involves removing weakly expressed genes from the analysis before applying multiple testing adjustments. This way, you can focus on more confidently expressed genes and prioritize those that are more likely to represent true biological differences.
+
+## 12. Plasmid identification
+
+To identify plasmids in the assembly, Spades (Illumina and Nanopore reads) was used with the flag `--plasmid` which produced a result indicating presence of zero plasmids. Therefore, PlasmidFinder was used (using Pilon corrected assembly) on the web browser (https://cge.food.dtu.dk/services/PlasmidFinder-2.0/) which managed to identify the plasmids. 
+
