@@ -70,6 +70,10 @@ Both genomic Illumina read files passed the quality checks with very good result
 
 Reads preprocessing of the genomic Illumina reads was performed with Trimmomatic. Since the reads have been preprocessed already, there was not much left to correct, but the step was still performed for learning purposes. 
 
+* How many reads have been discarded after trimming? How can this affect your future analyses and results?
+
+There were none of the reads discarded after trimming, probably because the quality of the reads was pretty high since they were already preprocessed. 
+
 * How is the quality of your data after trimming?
 
 The quality of the results of the preprocessing were later evaluated using FASTQC once again, but this time the quality had dropped. Therefore, we decided to continue the analysis using the non-processed data.
@@ -82,8 +86,6 @@ LEADING, TRAILING, and SLIDINGWINDOW are three common options in quality control
 
 To assemble the E. faecium genome, the first step involved using Canu to assemble the PacBio sequence data, without the need for separate preprocessing due to Canu's correction and trimming included features. The genome size of E. faecium was obtained from the original paper and used as an input for this step. Additionally, a separate assembly was generated later using Spades with Illumina and Nanopore data, as described in the "Extra Analyses" section.
 
-The assembly that Canu produced from the PacBio reads had 13 contigs which is better than expected from the results of the paper. The authors have used Celera to assemble the genome which is related to Canu and generated an assembly with 15 contigs, a few of which were discarded due to low coverage.
-
 * What information can you get from the plots and reports given by the assembler (if you get any)?
 
 Canu assembly provides various plots and reports that can help in evaluating the quality of the assembly. The most informative of them are the assembly report which contains information on the assembly statistics, such as the number of contigs, the N50 value, and the total assembly length, as well as the coverage distribution plot, the assembly graph and the repeat analysis.
@@ -91,6 +93,10 @@ Canu assembly provides various plots and reports that can help in evaluating the
 * What intermediate steps generate informative output about the assembly?
 
 Canu has some intermediate steps including preprocessing and read correction. The output of these steps can provide information on the number of reads that were filtered out and the length distribution of the remaining reads as well as the quality of the reads and the corrections that were made.
+
+* How many contigs do you expect? How many do you obtain?
+
+The assembly that Canu produced from the PacBio reads had 13 contigs which is better than expected from the results of the paper. The authors have used Celera to assemble the genome which is related to Canu and generated an assembly with 15 contigs, a few of which were discarded due to low coverage.
 
 * What is the difference between a ‘contig’ and a ‘unitig’?
 
