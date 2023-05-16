@@ -148,6 +148,15 @@ Canu was unable to assemble some sequences, without this being a big issue. Over
 
 Read mapping of the Illumina paired end reads over the Canu Assembly of long reads was performed with BWA and SAMtools. First, the assembly was indexed, then the reads were mapped to it with BWA and sorted with SAMtools. The results of the mapping step were used to polish and annotate the assembly (see 6 Assembly Correction, 7 Annotation).
 
+* What is the structure of a SAM file, and how does it relate to a BAM file?
+
+A BAM (Binary Alignment/Map) file is a binary representation of aligned sequencing reads in genomics. It consists of a header section and an alignment section. The header contains metadata such as reference genome information, sample identifiers, and alignment software details. The alignment section stores individual read alignments, each represented by a set of data fields including read sequence, mapping quality, genomic coordinates, and alignment flags. The BAM file structure allows for efficient storage and retrieval of aligned sequencing data, facilitating downstream analysis tasks like variant calling and gene expression quantification.
+
+* What is the structure of vcf and bcf files?
+
+A VCF (Variant Call Format) file is a standard file format used to store genomic variations, such as single nucleotide polymorphisms (SNPs) and small insertions/deletions (indels). It consists of a header section and a data section. The header contains metadata describing the file, reference genome information, and sample descriptions. The data section stores variant information for each genomic position, including the genomic coordinates, reference allele, alternate allele(s), quality scores, and genotype information for multiple samples if available.
+A BCF (Binary Variant Call Format) file is a compressed and indexed binary version of the VCF file. It has a similar structure to VCF but is more efficient for storage and retrieval. BCF files store variant information in a binary format, allowing for faster access and reduced file size compared to VCF.
+
 ## 6. Assembly Correction
 
 The assembly correction was performed using Pilon, over the alignment of Illumina reads to Canu Assembly. During the genome assembly process, errors such as base substitutions, insertions, and deletions can occur due to various factors such as sequencing errors, repetitive sequences, and misassemblies. Pilon addresses these errors by using information from high-quality sequencing reads (short Illumina reads) to correct errors in the assembly.
