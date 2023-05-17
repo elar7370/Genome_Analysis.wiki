@@ -84,29 +84,36 @@ The RNA Illumina reads were mapped to the Pilon assembly, enabling us the counti
 
 **d) Heatmap of the 20 most significantly differentially expressed genes in the two environments (2LogFoldChange <= -1 or 2LogFoldChange >= +1 and padj < 0.001). With red colour, upregulation is depicted, while with blue, downregulation of the expression of genes is visualised. As shown in the heatmap, there are several genes that their expression levels are downregulated in the human serum and more analysis will show which genes these are.**
 
-Name | Protein | GO Biological Process | GO Molecular Function | GO Cellular Component |
--------------- | ---------------------------------------- | :------: | :---------------------------: | :------: |
-`JIANFGGN_00039` | Guanine/hypoxanthine permease PbuO | GO:0055085 | GO:0015205, GO:0022857 | GO:0016020 |
-`JIANFGGN_00050` | Putative transcriptional regulatory protein | - | - | - |
-`JIANFGGN_00051`| tRNA(Met) cytidine acetate ligase | - | - | - |
-`JIANFGGN_00052` | 2-methoxy-6-polyprenyl-12C4-benzoquinol methylase2C mitochondrial | - | - | - |
-`JIANFGGN_00053` | Ribosomal silencing factor RsfS | - | - | - |
-`JIANFGGN_00054` | Hypothetical protein | - | - | - |
-`JIANFGGN_00057` | Putative protein YqeH | - | - | - |
-`JIANFGGN_00058` | Hypothetical protein | - | GO:0008962 | - |
-`JIANFGGN_00059` | Acetyl-coenzyme A carboxylase carboxyl transferase subunit alpha | GO:0006633 | GO:0016743, GO:0003989, GO:0016874 | GO:0009317 |
-`JIANFGGN_00060` | Acetyl-coenzyme A carboxylase carboxyl transferase subunit beta | GO:0006633 | GO:0003989 | GO:0009317 |
-`JIANFGGN_00061` | 2-oxoglutarate carboxylase small subunit | - | GO:0005524, GO:0046872, GO:0016874 | - |
-`JIANFGGN_00062` | 3-hydroxyacyl-[acyl-carrier-protein] dehydratase FabZ | GO:0006633 | GO:0016836 | - |
-`JIANFGGN_00063` | Biotin carboxyl carrier protein of acetyl-CoA carboxylase | GO:0006633 | GO:0003989 | GO:0009317
-`JIANFGGN_00064` | 3-oxoacyl-[acyl-carrier-protein] synthase 2 | GO:0006633 | GO:0016747, GO:0016746, GO:0004315 | - |
-`JIANFGGN_00065` | 3-oxoacyl-[acyl-carrier-protein] reductase FabG | GO:0006633 | GO:0016491, GO:0051287, GO:0004316 | - |
-`JIANFGGN_00066` | Malonyl CoA-acyl carrier protein transacylase | - | GO:0004314, GO:0016740 | - |
-`JIANFGGN_00067` | Acyl carrier protein | GO:0006633 | - | - |
-`JIANFGGN_00068` | 3-oxoacyl-[acyl-carrier-protein] synthase 3 | GO:0006633 | GO:0016746, GO:0004315 | - |
-`JIANFGGN_00069` | Hypothetical protein | GO:0006355 | GO:0003700 | - |
-`JIANFGGN_00078`| Hypothetical protein | - | - | - |
+Name | Protein | GO Biological Process | GO Molecular Function | GO Cellular Component | Function |
+-------------- | ---------------------------------------- | :------: | :-----------: | :------: | :------------------------------:|
+`JIANFGGN_00039` | Guanine/hypoxanthine permease PbuO | GO:0055085 | GO:0015205, GO:0022857 | GO:0016020 | Transmembrane transporter activity |
+`JIANFGGN_00050` | Putative transcriptional regulatory protein | - | - | - | - |
+`JIANFGGN_00051`| tRNA(Met) cytidine acetate ligase | - | - | - | - |
+`JIANFGGN_00052` | 2-methoxy-6-polyprenyl-12C4-benzoquinol methylase2C mitochondrial | - | - | - | - |
+`JIANFGGN_00053` | Ribosomal silencing factor RsfS | - | - | - | - |
+`JIANFGGN_00054` | Hypothetical protein | - | - | - | - |
+`JIANFGGN_00057` | Putative protein YqeH | - | - | - | - |
+`JIANFGGN_00058` | Hypothetical protein | - | GO:0008962 | - | Phosphatidyl-glycero-phosphatase activity |
+`JIANFGGN_00059` | Acetyl-coenzyme A carboxylase carboxyl transferase subunit alpha | GO:0006633 | GO:0016743, GO:0003989, GO:0016874 | GO:0009317 | Acetyl-CoA carboxylase and ligase activity |
+`JIANFGGN_00060` | Acetyl-coenzyme A carboxylase carboxyl transferase subunit beta | GO:0006633 | GO:0003989 | GO:0009317 | Acetyl-CoA carboxylase activity |
+`JIANFGGN_00061` | 2-oxoglutarate carboxylase small subunit | - | GO:0005524, GO:0046872, GO:0016874 | - | ATP-binding and ligase activity |
+`JIANFGGN_00062` | 3-hydroxyacyl-[acyl-carrier-protein] dehydratase FabZ | GO:0006633 | GO:0016836 | - | Hydro-lyase activity |
+`JIANFGGN_00063` | Biotin carboxyl carrier protein of acetyl-CoA carboxylase | GO:0006633 | GO:0003989 | GO:0009317 | Acetyl-CoA carboxylase activity |
+`JIANFGGN_00064` | 3-oxoacyl-[acyl-carrier-protein] synthase 2 | GO:0006633 | GO:0016747, GO:0016746, GO:0004315 | - | Acyltransferase and 3-oxoacyl-synthase activity |
+`JIANFGGN_00065` | 3-oxoacyl-[acyl-carrier-protein] reductase FabG | GO:0006633 | GO:0016491, GO:0051287, GO:0004316 | - | Oxidoreductase and NAD binding activity |
+`JIANFGGN_00066` | Malonyl CoA-acyl carrier protein transacylase | - | GO:0004314, GO:0016740 | - | S-malonyltransferase activity |
+`JIANFGGN_00067` | Acyl carrier protein | GO:0006633 | - | - | - |
+`JIANFGGN_00068` | 3-oxoacyl-[acyl-carrier-protein] synthase 3 | GO:0006633 | GO:0016746, GO:0004315 | - | Acyltransferase and 3-oxoacyl-synthase activity |
+`JIANFGGN_00069` | Hypothetical protein | GO:0006355 | GO:0003700 | - | DNA-binding transcription factor activity |
+`JIANFGGN_00078`| Hypothetical protein | - | - | - | - |
+
+
+In the above table, the expression of the first two genes is upregulated, while the expression of the rest is downregulated in the human serum. The upregulated ones, are expected since Guanine/hypoxanthine permease for example, utilises alternative sources of nucleotides to sustain DNA and RNA synthesis and does not depend on the restricted amount of essential nucleotides and purines of the human serum. As for the downregulated ones, Acetyl-CoA related proteins and Fab proteins are involved in many biochemical pathways that require a lot of resources in order to be maintained. This poses problems in a nutrient limited environment like the human serum, therefore the downregulation of the expression of such genes, conserves resources and helps in the energy maintenance. 
+Worth noticing here is that some proteins identified as "hypothetical" during our annotation step, were found to have gene ontology terms and a predicted function. For example, `JIANFGGN_00058` has a phosphatidyl-glycerol-phosphatase activity and `JIANFGGN_00069` has a DNA-binding transcription factor activity. These genes might be worth of more extensive research. 
+
 
 ## 12. Plasmid identification
 
 <img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/2f7e5ebd-e05b-4e55-b251-1962403ad1cc" width="600" height="500">
+
+Since Spades was not able to identify any plasmid sequence in our assembly, PlasmidFinder was used. As seen above, six sequences from our assembly were identified belonging to different plasmids: rep1, rep2, rep14, rep17, rep29 and repUS15.  
