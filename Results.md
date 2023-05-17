@@ -117,3 +117,9 @@ Worth noticing here is that some proteins identified as "hypothetical" during ou
 <img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/2f7e5ebd-e05b-4e55-b251-1962403ad1cc" width="600" height="500">
 
 Since Spades was not able to identify any plasmid sequence in our assembly, PlasmidFinder was used. As seen above, six sequences from our assembly were identified belonging to different plasmids: rep1, rep2, rep14, rep17, rep29 and repUS15.  
+
+## 13. Antibiotic resistance potential
+
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/6d45b56d-3e36-4304-8197-85dd495dfa9e" width="600" height="650">
+
+Above is the list of Antibiotic resistant potential genes identified in ResFinder based on our assembly. Among the genes are the VanHAX and msrC resistant genes identified by the paper's researchers. The genes give resistance to antibiotics like vancomycin, teicoplanin, trimethoprim, erythromycin, telithromycin, quinupristin, pristinamycin, virginiamycin, tobramycin, dibekacin, gentamicin, sisomicin, and netilmicin. 
