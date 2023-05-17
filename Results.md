@@ -2,61 +2,87 @@
 
 **Forward strand:**
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/291d30dd-4d0d-41a2-b955-a675367226b2)
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/291d30dd-4d0d-41a2-b955-a675367226b2" width="600" height="500">
 
 **Reverse strand:**
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/d3458ce7-709c-4316-9f38-702dd363273d)
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/d3458ce7-709c-4316-9f38-702dd363273d" width="600" height="500">
 
+As we see in the pictures above, the quality of the Illumina DNA reads of both strands seems very good, so we could proceed the analysis using these ones. However, we have decided that we will preprocess them using Trimmomatic to ensure that the quality will be the optimum.
 
 ## 2. Preprocessing
 
 **Forward strand:**
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/a6a1aaf0-1b0a-496c-b657-ae1f01578ebf)
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/a6a1aaf0-1b0a-496c-b657-ae1f01578ebf" width="600" height="500">
 
 **Reverse strand:**
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/2c4c5f21-27f2-4d4b-aabd-813140cd6ea3)
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/2c4c5f21-27f2-4d4b-aabd-813140cd6ea3" width="600" height="500">
 
+The quality of the reads after the trimming doesn't seem to be significantly different than the initial one. This was expected since our data are already pretrimmed. Therefore, we continue our analysis using the original data.
 
-## 3. Genome Assembly
+## 3-4. Genome Assembly - Assembly Evaluation
 
-## 4. Assembly Evaluation
+The Illumina DNA reads were assembled by Spades, while the Nanopore and PacBio DNA reads were assembled with Canu. For Canu, the preprocessing step was not performed manually, since Canu has some intermediate steps including preprocessing and read correction. The assemblies were later evaluated using Quast.
 
-**Mummerplot**
+**Canu Assembly - Quast**
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/e6b8abcd-920c-4f56-9b9a-0209406a6e8f)
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/21bd1c60-1781-43c5-af72-61cef871d13e" width="300" heigh="500">
 
+The evaluation of Canu assembly resulted in the following statistics: the number of contigs is 13 and the longest contig has a length of 2.775.788 bp. The total length of the assembly is 3.171.207 bp and N50, NG50, N75 and NG75 have all lengths of 2.775.788 bp. The number of N's per 100 kbp is 0 and GC content is 37.75%. The above show us that the assembly is really good, because the biggest part of the reference is covered by one single contig (almost 90%).
 
-## 5. Alignment
+**Canu Assembly - Mummerplot**
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/490001a9-26e5-4abe-921f-55fa6cff2a57)
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/e6b8abcd-920c-4f56-9b9a-0209406a6e8f" width="600" height="500">
 
+Mummerplot was also created for Canu assembly indicating that the reference genome is completely covered by our assembly, while being in several different contigs. There are also a few sites indicative of translocations, but the general picture looks sufficient enough to continue with our analysis.
 
-## 6. Assembly Correction
+**Spades Assembly - Quast**
+
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/4e4e7bce-a6fc-464c-956d-f03e787dc1be" width="300" height="500">
+
+The evaluation of Spades assembly resulted in the following statistics: the number of contigs is 149 and the longest contig has a length of 711.410 bp. The total length of the assembly is 3.171.207 bp and N50 and NG50 have length of 485.854 bp, while N75 and NG75 have lengths of 200.255 bp and 245.308 bp respectively. The number of N's per 100 kbp is 0 and GC content is 37.64%. This assembly is also of high quality, but since Canu assembly resulted in less contigs with one of them covering the chromosome, the analysis will continue using Canu one.
+
+## 5-6. Alignment - Assembly Correction
+
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/490001a9-26e5-4abe-921f-55fa6cff2a57" width="400" height="400">
+
+DNA Illumina reads were aligned to Canu assembly using BWA and the final assembly was corrected using Pilon. The final contigs are 13 with length shown in the picture above.
 
 ## 7. Annotation
 
+For the annotation, Prokka was used which identified 3.092 protein-coding, 20 rRNA, 1 tmRNA and 85 tRNA sequences. The paper has identified 3.095 protein-coding sequences, which shows that our results are pretty close to the original ones, and therefore, our assembly is actually accurate. 
+
 ## 8. Synteny Comparison
 
-## 9. RNA Mapping
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/c49efd1c-e411-42d9-88cf-28b23eb9626c" width="600" height="400">
 
-## 10. Reads Counting
+Although Synteny is usually carried out in different species to look at conservation of homologous genes and gene order, I did a synteny analysis using ACT to do a quality check between my assembly and the reference genome. This is an overall comparison of my assembled genome with that of the reference and we can see that there is a good overlap of genes that are found to be similar between the two, meaning that our assembly overall is of comparable quality to other assembled genomes. As seen on the comparison, there is one major inversion on the main chromosome. This is probably due to the different interpretation of origin between the assemblers because of the circularity of the genome.
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/a076d59a-f4c9-43cc-bf53-80705af628b5)
+## 9-10. RNA Mapping - Reads Counting
 
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/a076d59a-f4c9-43cc-bf53-80705af628b5" width="600" height="500">
 
-## 11. Differential Expression Analysis
+The RNA Illumina reads were mapped to the Pilon assembly, enabling us the counting of reads of specific genes in the two different environments using HTSeq. As we see in the histograms above, the profiles looks similar in both environments (BH and Human Serum), indicating that in both conditions, there are multiple genes that are lowly expressed and fewer ones that are highly expressed (more reads map back to them). This was expected, but the interesting part lies in the differential expression of the same genes in the two environments.
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/51f9a5d4-b2a2-43d0-b7df-86fd4280f02d)
+## 11. Differential Expression Analysis 
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/606771ad-8495-4774-8570-742908661061)
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/606771ad-8495-4774-8570-742908661061" width="500" height="400">
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/5d989973-52f4-4403-b889-16a3b16426e8)
+**a) PlotMA showing the significant results only (2LogFoldChange <= -1 and 2LogFoldChange >= +1).**
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/c977a1c3-f7b2-477d-8ee7-d87a00d6e06f)
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/51f9a5d4-b2a2-43d0-b7df-86fd4280f02d" width="700" height="550">
 
+**b) Gene expression levels in environment rich in nutrients (blue) and human serum (purple). Overall profiles look similar with some regions indicating higher expression levels in BH (peaks in the beginning of the sequence), while some other indicate higher expression levels in human serum (peaks in the middle-end of the sequence).**
+
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/c977a1c3-f7b2-477d-8ee7-d87a00d6e06f" width="400" height="300">
+
+**c) Summary of the significantly differentially expressed genes. The total number is 1191, with 604 upregulated and 587 downregulated ones.**
+
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/5d989973-52f4-4403-b889-16a3b16426e8" width="600" height="500">
+
+**d) Heatmap of the 20 most significantly differentially expressed genes in the two environments (2LogFoldChange <= -1 or 2LogFoldChange >= +1 and padj < 0.001). With red colour, upregulation is depicted, while with blue, downregulation of the expression of genes is visualised. As shown in the heatmap, there are several genes that their expression levels are downregulated in the human serum and more analysis will show which genes these are.**
 
 Name | Protein | GO Biological Process | GO Molecular Function | GO Cellular Component |
 -------------- | ---------------------------------------- | :------: | :---------------------------: | :------: |
@@ -83,4 +109,4 @@ Name | Protein | GO Biological Process | GO Molecular Function | GO Cellular Com
 
 ## 12. Plasmid identification
 
-![image](https://github.com/elar7370/Genome_Analysis/assets/128775524/3d6c0c5f-c969-4d00-ac6c-577807be9290)
+<img src="https://github.com/elar7370/Genome_Analysis/assets/128775524/2f7e5ebd-e05b-4e55-b251-1962403ad1cc" width="600" height="500">
