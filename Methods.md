@@ -291,3 +291,6 @@ To increase the statistical power of the analysis, several ways can be followed.
 
 To identify plasmids in the assembly, Spades (Illumina and Nanopore reads) was used with the flag `--plasmid` which produced a result indicating presence of zero plasmids. Therefore, PlasmidFinder was used (using Pilon corrected assembly) on the web browser (https://cge.food.dtu.dk/services/PlasmidFinder-2.0/) which managed to identify the plasmids. 
 
+## 13. Antibiotic Resistance Potential
+
+To identify genes with antibiotic resistance potential, ResFinder was used (using Pilon corrected assembly) on the web browser (https://cge.food.dtu.dk/services/ResFinder/) which gave similar results to the ones obtained in the original paper. 
